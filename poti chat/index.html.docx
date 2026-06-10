@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>love date ♡</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- CONFETTIS -->
+<canvas id="confetti-canvas"></canvas>
+
+<div class="hearts"></div>
+
+<!-- PAGE 1 -->
+
+<section class="screen" id="welcome">
+
+<h1>coucou poti chat ♡</h1>
+
+<p class="subtitle">
+j'ai préparé un petit programme juste pour nous ⋆౨ৎ˚⟡˖ ࣪
+</p>
+
+<button onclick="nextScreen()">
+ouvrir la surprise ✨
+</button>
+
+</section>
+
+<!-- PAGE 2 : CALENDRIER -->
+
+<section class="screen hidden" id="calendar">
+
+<div class="calendar-box">
+
+<h1 style="font-size:3rem;">choose our date ♡</h1>
+
+<p class="subtitle">
+choisis un jour pour notre date cute
+</p>
+
+<div class="month-nav">
+
+<button onclick="prevMonth()">←</button>
+
+<div class="month-title" id="monthTitle">JUIN 2026</div>
+
+<button onclick="nextMonth()">→</button>
+
+</div>
+
+<div class="calendar-grid" id="calendarGrid"></div>
+
+<br>
+
+<button onclick="showIdeas()">
+continuer 🎀
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="screen hidden" id="ideas">
+
+<h1 style="font-size:3rem;">DATE IDEAS ♡</h1>
+
+<div class="cards">
+
+<div class="card" onclick="bookDate('PIC NIC À LA PLAGE 🧺')">
+<div class="emoji">🌊</div>
+<h3>PIC NIC À LA PLAGE</h3>
+<p>snacks, coucher de soleil, playlist cute et regarder la mer ensemble</p>
+</div>
+
+<div class="card" onclick="bookDate('CRÉATION POTERIE 🏺')">
+<div class="emoji">🏺</div>
+<h3>CRÉATION POTERIE</h3>
+<p>faire des créations moches mais iconiques comme dans les films pinterest</p>
+</div>
+
+<div class="card" onclick="bookDate('VISITE MUSÉE 🖼️')">
+<div class="emoji">🖼️</div>
+<h3>VISITE MUSÉE</h3>
+<p>faire semblant d'être des critiques d'art mystérieux et sophistiqués</p>
+</div>
+
+<div class="card" onclick="bookDate('BRUNCH ☕')">
+<div class="emoji">🥐</div>
+<h3>BRUNCH DATE</h3>
+<p>surprise de la cheffe quant au choix du brunch...</p>
+</div>
+
+<div class="card" onclick="bookDate('HOME CINEMA 🎬')">
+<div class="emoji">🎬</div>
+<h3>HOME CINEMA</h3>
+<p>tout est dans le nom, on fait un marathon Nana ou Bridgerton</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PAGE FINALE -->
+
+<section class="screen hidden" id="finalPage">
+
+<h1>félicitations poti chat ♡</h1>
+
+<p class="subtitle" id="finalText"></p>
+
+<button onclick="location.reload()">
+recommencer 🎀
+</button>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

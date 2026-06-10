@@ -1,0 +1,157 @@
+let monthIndex = 0;
+let chosenDate = "";
+
+/* -----------------------
+   CALENDRIER
+------------------------ */
+
+const months = [
+{
+name:"JUIN 2026",
+days:30,
+start:3
+},
+{
+name:"JUILLET 2026",
+days:31,
+start:1
+}
+];
+
+function nextScreen(){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("calendar").classList.remove("hidden");
+renderCalendar();
+}
+
+function renderCalendar(){
+
+const grid = document.getElementById("calendarGrid");
+const title = document.getElementById("monthTitle");
+
+grid.innerHTML = "";
+
+const month = months[monthIndex];
+title.innerText = month.name;
+
+for(let i=0;i<month.start;i++){
+grid.innerHTML += `<div class="empty"></div>`;
+}
+
+for(let d=1; d<=month.days; d++){
+grid.innerHTML += `<div class="day" onclick="selectDate(this)">${d}</div>`;
+}
+}
+
+function nextMonth(){
+if(monthIndex < months.length-1){
+monthIndex++;
+renderCalendar();
+}
+}
+
+function prevMonth(){
+if(monthIndex > 0){
+monthIndex--;
+renderCalendar();
+}
+}
+
+function selectDate(el){
+
+document.querySelectorAll(".day").forEach(d=>{
+d.classList.remove("selected");
+});
+
+el.classList.add("selected");
+
+chosenDate = el.innerText + " " + months[monthIndex].name;
+}
+
+/* -----------------------
+   IDEES / NAVIGATION
+------------------------ */
+
+function showIdeas(){
+
+if(chosenDate===""){
+alert("choisis une date poti chat ♡");
+return;
+}
+
+document.getElementById("calendar").classList.add("hidden");
+document.getElementById("ideas").classList.remove("hidden");
+}
+
+/* -----------------------
+   BOOK DATE + CONFETTIS
+------------------------ */
+
+function bookDate(activity){
+
+document.getElementById("ideas").classList.add("hidden");
+document.getElementById("finalPage").classList.remove("hidden");
+
+document.getElementById("finalText").innerHTML =
+`ton date du <b>${chosenDate}</b> est booké pour l'activité <b>${activity}</b> ♡`;
+
+launchConfetti();
+}
+
+/* -----------------------
+   CONFETTIS
+------------------------ */
+
+const canvas = document.getElementById("confetti-canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function ConfettiPiece(){
+this.x = Math.random() * canvas.width;
+this.y = Math.random() * canvas.height - canvas.height;
+this.size = Math.random() * 8 + 4;
+this.speed = Math.random() * 3 + 2;
+this.color = ["#ffb6c1","#ffd6e6","#ffc2d1","#ffffff"][Math.floor(Math.random()*4)];
+this.tilt = Math.random() * 10 - 10;
+}
+
+function createPieces(){
+for(let i=0;i<120;i++){
+pieces.push(new ConfettiPiece());
+}
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+ctx.fillStyle = p.color;
+ctx.fillRect(p.x, p.y, p.size, p.size);
+
+p.y += p.speed;
+p.x += Math.sin(p.tilt);
+
+if(p.y > canvas.height){
+p.y = -10;
+p.x = Math.random()*canvas.width;
+}
+});
+
+requestAnimationFrame(draw);
+}
+
+function launchConfetti(){
+pieces = [];
+createPieces();
+draw();
+}
+
+/* resize fix */
+window.addEventListener("resize",()=>{
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+});
